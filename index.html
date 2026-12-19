@@ -295,6 +295,76 @@
     .footer a:hover {
       text-decoration: underline;
     }
+    .hero-share-wrap {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn-share-hero {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #00ffaa, #00c6ff);
+      color: #04101c;
+      font-size: 14px;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 6px 22px rgba(0, 255, 170, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-share-hero:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 8px 28px rgba(0, 255, 170, 0.55);
+    }
+    .btn-share-mini {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: rgba(0, 255, 170, 0.08);
+      border: 1px solid rgba(0, 255, 170, 0.28);
+      color: var(--green);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-share-mini:hover {
+      background: rgba(0, 255, 170, 0.16);
+      border-color: rgba(0, 255, 170, 0.55);
+    }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(12, 18, 32, 0.96);
+      border: 1px solid var(--green);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 18px rgba(0, 255, 170, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 9999;
+      text-align: center;
+      max-width: 90vw;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
   </style>
 </head>
 <body>
@@ -312,6 +382,12 @@
         <span class="pill pink">🎤 Karaoke Chữ Chạy 60fps</span>
         <span class="pill">📺 Live TV &amp; Remote Mirroring</span>
         <span class="pill green">🔄 Auto-Update Trực Tiếp GitHub</span>
+      </div>
+
+      <div class="hero-share-wrap">
+        <button type="button" class="btn-share-hero" onclick="shareInstallLink('https://chimien581.github.io/MienTube-Release/', 'Tất cả phiên bản (Android, TV, MacBook, iPhone)')">
+          <span>🔗 Chia Sẻ Link Cài Đặt Cho Bạn Bè</span>
+        </button>
       </div>
     </header>
 
@@ -333,6 +409,9 @@
             <span>Tải Universal.apk</span>
             <span class="file-size">(66.4 MB)</span>
           </a>
+          <button type="button" class="btn-share-mini" onclick="shareInstallLink('https://github.com/chimien581/MienTube-Release/releases/download/v2.5.6/MienTube_Universal.apk', 'Android Universal APK')">
+            <span>🔗 Chia sẻ link bản Android Universal</span>
+          </button>
         </div>
       </div>
 
@@ -351,6 +430,9 @@
             <span>Tải MBOX_SmartTV.apk</span>
             <span class="file-size">(66.4 MB)</span>
           </a>
+          <button type="button" class="btn-share-mini" onclick="shareInstallLink('https://github.com/chimien581/MienTube-Release/releases/download/v2.5.6/MienTube_MBOX_SmartTV.apk', 'MBOX & Smart TV APK')">
+            <span>🔗 Chia sẻ link bản MBOX / Smart TV</span>
+          </button>
         </div>
       </div>
 
@@ -373,6 +455,9 @@
             <span>Bản 32-bit (armeabi-v7a)</span>
             <span class="file-size">(25.2 MB)</span>
           </a>
+          <button type="button" class="btn-share-mini" onclick="shareInstallLink('https://github.com/chimien581/MienTube-Release/releases/download/v2.5.6/MienTube_Android64.apk', 'Android 64-bit APK')">
+            <span>🔗 Chia sẻ link bản 64-bit</span>
+          </button>
         </div>
       </div>
 
@@ -389,12 +474,15 @@
         <div class="card-buttons">
           <a href="https://github.com/chimien581/MienTube-Release/releases/download/v2.5.6/MienTube_MacBook.dmg" class="btn btn-primary">
             <span>Tải Bộ Cài .DMG</span>
-            <span class="file-size">(29.5 MB)</span>
+            <span class="file-size">(28.0 MB)</span>
           </a>
           <a href="https://github.com/chimien581/MienTube-Release/releases/download/v2.5.6/MienTube_MacBook.zip" class="btn btn-outline">
             <span>Tải File Nén .ZIP</span>
-            <span class="file-size">(69.2 MB)</span>
+            <span class="file-size">(25.0 MB)</span>
           </a>
+          <button type="button" class="btn-share-mini" onclick="shareInstallLink('https://github.com/chimien581/MienTube-Release/releases/download/v2.5.6/MienTube_MacBook.dmg', 'MacBook macOS (.dmg)')">
+            <span>🔗 Chia sẻ link bản MacBook</span>
+          </button>
         </div>
       </div>
 
@@ -419,6 +507,9 @@
             <span>Tải File Native .IPA</span>
             <span class="file-size">(11.1 MB)</span>
           </a>
+          <button type="button" class="btn-share-mini" onclick="shareInstallLink('https://chimien581.github.io/MienTube-Release/install-ios.html', 'iPhone & iPad (iOS)')">
+            <span>🔗 Chia sẻ link cài đặt iOS</span>
+          </button>
         </div>
       </div>
 
@@ -436,9 +527,12 @@
           <a href="player.html" target="_blank" class="btn btn-cyan">
             <span>Mở Trực Tiếp Trình Duyệt Web</span>
           </a>
-          <a href="https://github.com/chimien581/MienTube" target="_blank" class="btn btn-outline">
-            <span>Xem Mã Nguồn GitHub</span>
+          <a href="https://github.com/chimien581/MienTube-Release/releases" target="_blank" class="btn btn-outline">
+            <span>Xem Tất Cả Phiên Bản GitHub</span>
           </a>
+          <button type="button" class="btn-share-mini" onclick="shareInstallLink('https://chimien581.github.io/MienTube-Release/player.html', 'Web Player Trực Tuyến')">
+            <span>🔗 Chia sẻ link xem Web trực tuyến</span>
+          </button>
         </div>
       </div>
 
@@ -484,11 +578,47 @@
       <p><strong>MiềnTube &amp; Tivi</strong> • Phát triển và phát hành bởi <strong>Nguyễn Chí Miền</strong></p>
       <p>100% Miễn Phí • Phi Lợi Nhuận • Vì Cộng Đồng Yêu Âm Nhạc &amp; Karaoke Việt Nam</p>
       <p style="margin-top: 6px;">
-        <a href="https://github.com/chimien581/MienTube" target="_blank">GitHub Repository</a> • 
+        <a href="https://github.com/chimien581/MienTube-Release" target="_blank">Trang Phát Hành GitHub</a> • 
         <a href="https://github.com/chimien581/MienTube-Release/releases/tag/v2.5.6" target="_blank">Bản Phát Hành v2.5.6</a>
       </p>
     </footer>
 
   </div>
+
+  <div id="share-toast" class="toast"></div>
+
+  <script>
+    function showToast(msg) {
+      const toast = document.getElementById('share-toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    async function shareInstallLink(url, label) {
+      const text = 'Tải và cài đặt MiềnTube & Tivi (' + label + ') - Xem YouTube không quảng cáo, hát Karaoke 60fps & TV trực tuyến:\n' + url;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(url);
+        }
+      } catch (_) {}
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: 'Cài đặt MiềnTube & Tivi - ' + label,
+            text: text,
+            url: url
+          });
+          showToast('✅ Đã chia sẻ link: ' + label);
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+      showToast('📋 Đã sao chép link cài đặt (' + label + ')! Dán để gửi cho bạn bè.');
+    }
+  </script>
 </body>
 </html>

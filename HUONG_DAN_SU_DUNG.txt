@@ -1,5 +1,5 @@
 ========================================================================
-           HƯỚNG DẪN SỬ DỤNG & CÀI ĐẶT MIỀNTUBE & TIVI (v2.5.6)
+           HƯỚNG DẪN SỬ DỤNG & CÀI ĐẶT MIỀNTUBE & TIVI (v2.5.7)
                       Tác giả: Nguyễn Chí Miền
 ========================================================================
 
@@ -15,7 +15,7 @@ MiềnTube & Tivi là ứng dụng giải trí đỉnh cao hoàn toàn miễn ph
   Cổng cài đặt trực tuyến: https://chimien581.github.io/MienTube-Release/
 
 ========================================================================
-II. DANH SÁCH CÁC TỆP ĐÓNG GÓI TRONG THƯ MỤC NÀY (v2.5.6):
+II. DANH SÁCH CÁC TỆP ĐÓNG GÓI TRONG THƯ MỤC NÀY (v2.5.7):
 
 1. MienTube_Universal.apk:
    - Bản cài đặt toàn năng cho mọi điện thoại, máy tính bảng Android và Smart TV thông dụng.

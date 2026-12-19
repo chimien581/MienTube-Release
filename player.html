@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="supported-color-profiles" content="display-p3">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="MiềnTube & Tivi VIP">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="manifest" href="manifest.json">
+  <title>MiềnTube - Xem Video & Karaoke VIP (Nguyễn Chí Miền)</title>
+  <link rel="icon" href="icon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://www.youtube.com/iframe_api"></script>
+</head>
+<body class="dark-theme">
+  
+  <!-- Main Header -->
+  <header class="yt-header">
+    <div class="header-left">
+      <a href="#" class="yt-logo" id="logo-btn" title="MiềnTube Trang Chủ">
+        <img src="icon.png" alt="MiềnTube" class="logo-img">
+        <div class="logo-text-group">
+          <span class="logo-text">MiềnTube</span>
+          <span class="logo-badge">VIP</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Tabs -->
+      <nav class="header-nav">
+        <button class="nav-tab active" data-tab="home" id="tab-home">
+          <svg viewBox="0 0 24 24" class="yt-icon"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" fill="currentColor"/></svg>
+          <span>Trang Chủ</span>
+        </button>
+        <button class="nav-tab" data-tab="karaoke" id="tab-karaoke">
+          <svg viewBox="0 0 24 24" class="yt-icon" style="color: #ff3b30;"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z" fill="currentColor"/></svg>
+          <span style="color: #ffb300; font-weight: 700;">Karaoke</span>
+        </button>
+        <button class="nav-tab" data-tab="music" id="tab-music">
+          <svg viewBox="0 0 24 24" class="yt-icon"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" fill="currentColor"/></svg>
+          <span>Âm Nhạc</span>
+        </button>
+        <button class="nav-tab" data-tab="library" id="tab-library">
+          <svg viewBox="0 0 24 24" class="yt-icon"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-8 12.5v-9l6 4.5-6 4.5z" fill="currentColor"/></svg>
+          <span>Thư Viện</span>
+          <span class="queue-badge" id="queue-badge" style="display: none;">0</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Search Bar with Vietnamese Voice Search -->
+    <div class="header-center">
+      <form class="search-form" id="search-form">
+        <div class="search-box">
+          <input type="text" id="search-input" placeholder="Tìm kiếm video, bài hát karaoke, ca sĩ..." autocomplete="off">
+          <button type="button" class="clear-btn" id="clear-search" style="display: none;">
+            <svg viewBox="0 0 24 24" class="yt-icon"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" fill="currentColor"/></svg>
+          </button>
+        </div>
+        <button type="button" class="voice-btn" id="voice-search-btn" title="Tìm kiếm bằng giọng nói tiếng Việt">
+          <svg viewBox="0 0 24 24" class="yt-icon"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z" fill="currentColor"/></svg>
+        </button>
+        <button type="submit" class="search-btn" title="Tìm kiếm">
+          <svg viewBox="0 0 24 24" class="yt-icon"><path d="M20.87 20.17l-5.59-5.59C16.35 13.35 17 11.75 17 10c0-3.87-3.13-7-7-7s-7 3.13-7 7 3.13 7 7 7c1.75 0 3.35-.65 4.58-1.71l5.59 5.59.7-.71zM10 16c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z" fill="currentColor"/></svg>
+        </button>
+      </form>
+    </div>
+
+    <!-- Header Right Quick Actions -->
+    <div class="header-right">
+      <button class="icon-btn mobile-search-btn" id="mobile-search-toggle" title="Tìm kiếm">
+        <svg viewBox="0 0 24 24" class="yt-icon"><path d="M20.87 20.17l-5.59-5.59C16.35 13.35 17 11.75 17 10c0-3.87-3.13-7-7-7s-7 3.13-7 7 3.13 7 7 7c1.75 0 3.35-.65 4.58-1.71l5.59 5.59.7-.71zM10 16c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z" fill="currentColor"/></svg>
+      </button>
+
+      <!-- TV Remote Action -->
+      <button class="icon-btn header-pill-btn" id="tv-remote-btn" title="Ghép Nối & Điều Khiển Smart TV">
+        <svg viewBox="0 0 24 24" class="yt-icon"><path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 1.99-.9 1.99-2L23 5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z" fill="currentColor"/></svg>
+        <span class="btn-text-sm" id="tv-status-indicator">Ghép TV</span>
+      </button>
+
+      <!-- Sleep Timer Action -->
+      <button class="icon-btn" id="sleep-timer-btn" title="Hẹn Giờ Tắt">
+        <svg viewBox="0 0 24 24" class="yt-icon"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42C16.07 4.74 14.12 4 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9 9-4.03 9-9c0-2.12-.74-4.07-1.97-5.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z" fill="currentColor"/></svg>
+        <span class="timer-badge" id="timer-badge" style="display: none;">30m</span>
+      </button>
+
+      <!-- Author & Settings Menu -->
+      <button class="icon-btn" id="menu-dots-btn" title="Thông tin ứng dụng">
+        <svg viewBox="0 0 24 24" class="yt-icon"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Search Overlay -->
+  <div class="mobile-search-overlay" id="mobile-search-overlay">
+    <button class="icon-btn" id="mobile-search-back" title="Quay lại">
+      <svg viewBox="0 0 24 24" class="yt-icon"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" fill="currentColor"/></svg>
+    </button>
+    <form class="mobile-search-form" id="mobile-search-form">
+      <input type="text" id="mobile-search-input" placeholder="Tìm kiếm MiềnTube..." autocomplete="off">
+      <button type="button" class="icon-btn" id="mobile-voice-btn" title="Giọng nói">
+        <svg viewBox="0 0 24 24" class="yt-icon"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z" fill="currentColor"/></svg>
+      </button>
+      <button type="submit" class="icon-btn" title="Tìm">
+        <svg viewBox="0 0 24 24" class="yt-icon"><path d="M20.87 20.17l-5.59-5.59C16.35 13.35 17 11.75 17 10c0-3.87-3.13-7-7-7s-7 3.13-7 7 3.13 7 7 7c1.75 0 3.35-.65 4.58-1.71l5.59 5.59.7-.71zM10 16c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z" fill="currentColor"/></svg>
+      </button>
+    </form>
+  </div>
+
+  <!-- Bottom Navigation Bar for Mobile View -->
+  <nav class="bottom-nav" id="bottom-nav">
+    <button class="b-nav-item active" data-tab="home">
+      <svg viewBox="0 0 24 24" class="yt-icon"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" fill="currentColor"/></svg>
+      <span>Trang chủ</span>
+    </button>
+    <button class="b-nav-item" data-tab="karaoke">
+      <svg viewBox="0 0 24 24" class="yt-icon" style="color: #ff3b30;"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z" fill="currentColor"/></svg>
+      <span>Karaoke</span>
+    </button>
+    <button class="b-nav-item" data-tab="music">
+      <svg viewBox="0 0 24 24" class="yt-icon"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" fill="currentColor"/></svg>
+      <span>Âm nhạc</span>
+    </button>
+    <button class="b-nav-item" data-tab="library">
+      <svg viewBox="0 0 24 24" class="yt-icon"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-8 12.5v-9l6 4.5-6 4.5z" fill="currentColor"/></svg>
+      <span>Thư viện</span>
+    </button>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main class="yt-main" id="main-content">
+
+    <!-- Floating Tribute Banner: Tác giả Nguyễn Chí Miền & AI Wishes (10 phút chạy 1 lần) -->
+    <div class="tribute-banner-wrapper" id="tribute-banner-wrapper" style="display: none;">
+      <div class="tribute-banner-content">
+        <div class="tribute-author-box" id="tribute-author-box" title="Xem thông tin tác giả Nguyễn Chí Miền">
+          <img src="author_avatar.jpg" alt="Nguyễn Chí Miền" class="tribute-author-img">
+          <span class="tribute-vip-tag">VIP</span>
+        </div>
+        <div class="tribute-fun-icon">🎙️</div>
+        <div class="tribute-marquee-container">
+          <div class="tribute-marquee-track" id="tribute-marquee-track">
+            <span class="tribute-headline">Tác giả Nguyễn Chí Miền</span>
+            <span class="tribute-icons-group">⭐ 🎵 💖 📺 🌟 🔥</span>
+            <span class="tribute-wish" id="tribute-wish-text">Chúc quý khán giả những giây phút thưởng thức âm nhạc ngọt ngào và hát karaoke thật thăng hoa! 🌟🎶</span>
+          </div>
+        </div>
+        <button class="tribute-close-btn" id="tribute-close-btn" title="Đóng thông báo">✕</button>
+      </div>
+    </div>
+    
+    <!-- Category Chips Bar for Home -->
+    <div class="chips-container" id="chips-bar">
+      <div class="chips-scroll" id="chips-scroll">
+        <button class="chip active" data-category="Nhạc Hot">🔥 Nhạc Hot</button>
+        <button class="chip" data-category="Nhạc Trẻ">Nhạc Trẻ Mới</button>
+        <button class="chip" data-category="Nhạc Bolero">Bolero Trữ Tình</button>
+        <button class="chip" data-category="Nhạc Remix">Remix Sôi Động</button>
+        <button class="chip" data-category="Phim Hay">🎬 Phim Hay</button>
+        <button class="chip" data-category="Phim Chiếu Rạp">🎥 Phim Chiếu Rạp</button>
+        <button class="chip" data-category="Phim Hành Động">💥 Phim Hành Động</button>
+        <button class="chip" data-category="Phim Kiếm Hiệp">⚔️ Phim Kiếm Hiệp</button>
+        <button class="chip" data-category="Phim Hài">😂 Phim Hài</button>
+        <button class="chip" data-category="Phim Bộ">📺 Phim Bộ</button>
+        <button class="chip" data-category="Phim Hoạt Hình">✨ Phim Hoạt Hình</button>
+        <button class="chip" data-category="Karaoke Hot">Karaoke Chọn Lọc</button>
+        <button class="chip" data-category="Xu Hướng">Xu Hướng</button>
+        <button class="chip" data-category="Hài Hước">Hài Hước</button>
+        <button class="chip" data-category="Tin Tức">Tin Tức</button>
+      </div>
+    </div>
+
+    <!-- 1. Feed / Home View -->
+    <section class="feed-view" id="feed-view">
+      <div class="video-grid" id="video-grid">
+        <div class="video-card" onclick="window.openWatchById && window.openWatchById('abPmZCZZrFA')">
+          <div class="thumbnail-box">
+            <img src="https://i.ytimg.com/vi/abPmZCZZrFA/hqdefault.jpg" alt="SƠN TÙNG M-TP | ĐỪNG LÀM TRÁI TIM ANH ĐAU" loading="lazy">
+            <span class="duration-badge">5:24</span>
+          </div>
+          <div class="card-details">
+            <img class="card-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=64&h=64&fit=crop" alt="Sơn Tùng M-TP">
+            <div class="card-meta">
+              <h3 class="card-title">SƠN TÙNG M-TP | ĐỪNG LÀM TRÁI TIM ANH ĐAU | OFFICIAL MUSIC VIDEO</h3>
+              <div class="card-channel">Sơn Tùng M-TP Official</div>
+              <div class="card-views">85M views • 2 tháng trước</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="video-card" onclick="window.openWatchById && window.openWatchById('rD44Xwtd68A')">
+          <div class="thumbnail-box">
+            <img src="https://i.ytimg.com/vi/rD44Xwtd68A/hqdefault.jpg" alt="CHÚNG TA CỦA TƯƠNG LAI | SƠN TÙNG M-TP" loading="lazy">
+            <span class="duration-badge">4:15</span>
+          </div>
+          <div class="card-details">
+            <img class="card-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=64&h=64&fit=crop" alt="Sơn Tùng M-TP">
+            <div class="card-meta">
+              <h3 class="card-title">CHÚNG TA CỦA TƯƠNG LAI | SƠN TÙNG M-TP | OFFICIAL MUSIC VIDEO</h3>
+              <div class="card-channel">Sơn Tùng M-TP Official</div>
+              <div class="card-views">54M views • 5 tháng trước</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="video-card" onclick="window.openWatchById && window.openWatchById('v7sXk_R3x8E')">
+          <div class="thumbnail-box">
+            <img src="https://i.ytimg.com/vi/v7sXk_R3x8E/hqdefault.jpg" alt="HIEUTHUHAI - KHÔNG THỂ SAY" loading="lazy">
+            <span class="duration-badge">3:48</span>
+          </div>
+          <div class="card-details">
+            <img class="card-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=64&h=64&fit=crop" alt="HIEUTHUHAI">
+            <div class="card-meta">
+              <h3 class="card-title">HIEUTHUHAI - KHÔNG THỂ SAY (prod. by Kewtiie) OFFICIAL MV</h3>
+              <div class="card-channel">HIEUTHUHAI</div>
+              <div class="card-views">42M views • 1 năm trước</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="video-card" onclick="window.openWatchById && window.openWatchById('5yP4Z9sQpE4')">
+          <div class="thumbnail-box">
+            <img src="https://i.ytimg.com/vi/5yP4Z9sQpE4/hqdefault.jpg" alt="TĂNG DUY TÂN - CẮT ĐÔI NỖI SẦU" loading="lazy">
+            <span class="duration-badge">3:22</span>
+          </div>
+          <div class="card-details">
+            <img class="card-avatar" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=64&h=64&fit=crop" alt="Tăng Duy Tân">
+            <div class="card-meta">
+              <h3 class="card-title">TĂNG DUY TÂN - CẮT ĐÔI NỖI SẦU | OFFICIAL MUSIC VIDEO</h3>
+              <div class="card-channel">Tăng Duy Tân Official</div>
+              <div class="card-views">98M views • 10 tháng trước</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="video-card" onclick="window.openWatchById && window.openWatchById('F5tSoaJ93ac')">
+          <div class="thumbnail-box">
+            <img src="https://i.ytimg.com/vi/F5tSoaJ93ac/hqdefault.jpg" alt="VŨ. - LẠ LÙNG" loading="lazy">
+            <span class="duration-badge">4:21</span>
+          </div>
+          <div class="card-details">
+            <img class="card-avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=64&h=64&fit=crop" alt="Vũ.">
+            <div class="card-meta">
+              <h3 class="card-title">VŨ. - LẠ LÙNG (ORIGINAL)</h3>
+              <div class="card-channel">Vũ. Official</div>
+              <div class="card-views">142M views • 6 năm trước</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="video-card" onclick="window.openWatchById && window.openWatchById('m4w_2Xq7e7E')">
+          <div class="thumbnail-box">
+            <img src="https://i.ytimg.com/vi/m4w_2Xq7e7E/hqdefault.jpg" alt="Không Môn Đăng Hộ Đối - Karaoke Tone Nam" loading="lazy">
+            <span class="duration-badge">5:24</span>
+          </div>
+          <div class="card-details">
+            <img class="card-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=64&h=64&fit=crop" alt="Karaoke">
+            <div class="card-meta">
+              <h3 class="card-title">Không Môn Đăng Hộ Đối - Karaoke Tone Nam (Am/ La thứ) | Hùng Nguyễn</h3>
+              <div class="card-channel">Hùng Nguyễn Official</div>
+              <div class="card-views">12M views • 3 tháng trước</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="feed-load-more-section" id="feed-load-more-section">
+        <button class="btn-load-more-next" id="btn-feed-load-more">
+          <svg viewBox="0 0 24 24" class="load-more-icon"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z" fill="currentColor"/></svg>
+          <span class="btn-load-more-label">Tiếp Theo • Tải Thêm Video Tức Khắc</span>
+        </button>
+      </div>
+      <div class="infinite-loader" id="feed-loader" style="display: none;">
+        <div class="spinner"></div>
+        <span>Đang tải video chất lượng cao...</span>
+      </div>
+      <div id="feed-sentinel" class="feed-sentinel" style="height: 20px;"></div>
+    </section>
+
+    <!-- 2. Karaoke Room View -->
+    <section class="karaoke-view" id="karaoke-view" style="display: none;">
+      <div class="karaoke-header-banner">
+        <div class="karaoke-title-box">
+          <div class="karaoke-icon-pill">🎤</div>
+          <div>
+            <h2 class="karaoke-heading">Phòng Hát Karaoke Chuyên Nghiệp</h2>
+            <p class="karaoke-subheading">Beat Chuẩn Tuyển Chọn • Lọc Giọng Tone Nam / Tone Nữ • Chọn Chờ Phát Kế Tiếp</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Karaoke Category Filter Chips -->
+      <div class="karaoke-filters-bar">
+        <button class="karaoke-chip active" data-filter="karaoke nhạc trẻ">Nhạc Trẻ</button>
+        <button class="karaoke-chip" data-filter="karaoke nhạc remix">Nhạc Remix</button>
+        <button class="karaoke-chip" data-filter="karaoke bolero trữ tình">Nhạc Bolero</button>
+        <button class="karaoke-chip" data-filter="karaoke tone nam">Tone Nam</button>
+        <button class="karaoke-chip" data-filter="karaoke tone nữ">Tone Nữ</button>
+        <button class="karaoke-chip" data-filter="karaoke song ca">Song Ca</button>
+        <button class="karaoke-chip" data-filter="karaoke tân cổ">Tân Cổ</button>
+        <button class="karaoke-chip" data-filter="karaoke liên khúc">Liên Khúc</button>
+        <button class="karaoke-chip" data-filter="karaoke nhạc sống">Nhạc Sống</button>
+        <button class="karaoke-chip" data-filter="karaoke nhạc trịnh">Nhạc Trịnh</button>
+      </div>
+
+      <div class="video-grid karaoke-grid" id="karaoke-video-grid"></div>
+      <div class="feed-load-more-section" id="karaoke-load-more-section">
+        <button class="btn-load-more-next btn-load-more-gold" id="btn-karaoke-load-more">
+          <svg viewBox="0 0 24 24" class="load-more-icon"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z" fill="currentColor"/></svg>
+          <span class="btn-load-more-label">Tiếp Theo • Tải Thêm Bài Hát Karaoke</span>
+        </button>
+      </div>
+      <div class="infinite-loader" id="karaoke-loader" style="display: none;">
+        <div class="spinner"></div>
+        <span>Đang tải bài hát karaoke hay nhất...</span>
+      </div>
+      <div id="karaoke-sentinel" class="feed-sentinel" style="height: 20px;"></div>
+    </section>
+
+    <!-- 3. Library View -->
+    <section class="library-view" id="library-view" style="display: none;">
+      <div class="library-container">
+        <!-- Section: Queue / Chờ Phát -->
+        <div class="library-section">
+          <div class="section-header-row">
+            <h3 class="library-section-title">
+              <svg viewBox="0 0 24 24" class="yt-icon" style="color: #ffb300;"><path d="M15 6H3v2h12V6zm0 4H3v2h12v-2zM3 16h8v-2H3v2zM17 6v8.18c-.31-.11-.65-.18-1-.18-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3V8h3V6h-5z" fill="currentColor"/></svg>
+              Danh Sách Đang Chờ Phát Kế Tiếp (<span id="lib-queue-count">0</span>)
+            </h3>
+            <button class="clear-list-btn" id="clear-queue-btn">Xóa Hàng Đợi</button>
+          </div>
+          <div class="library-list" id="queue-list-container">
+            <p class="empty-hint">Chưa có bài hát nào trong danh sách chờ phát. Hãy bấm "Chờ phát kế" khi chọn bài!</p>
+          </div>
+        </div>
+
+        <!-- Section: Favorites -->
+        <div class="library-section">
+          <div class="section-header-row">
+            <h3 class="library-section-title">
+              <svg viewBox="0 0 24 24" class="yt-icon" style="color: #ff3b30;"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="currentColor"/></svg>
+              Bài Hát Yêu Thích
+            </h3>
+          </div>
+          <div class="library-list" id="fav-list-container">
+            <p class="empty-hint">Chưa có video yêu thích nào.</p>
+          </div>
+        </div>
+
+        <!-- Section: History -->
+        <div class="library-section">
+          <div class="section-header-row">
+            <h3 class="library-section-title">
+              <svg viewBox="0 0 24 24" class="yt-icon"><path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z" fill="currentColor"/></svg>
+              Lịch Sử Đã Xem
+            </h3>
+            <button class="clear-list-btn" id="clear-history-btn">Xóa Lịch Sử</button>
+          </div>
+          <div class="library-list" id="history-list-container">
+            <p class="empty-hint">Chưa có lịch sử xem video.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Watch View (Video Player & Controls) -->
+    <section class="watch-view" id="watch-view" style="display: none;">
+      <div class="watch-container">
+        
+        <div class="primary-column">
+          <!-- Video Player Frame with Custom Full Controls -->
+          <div class="player-wrapper" id="player-wrapper">
+            <div id="player-container" class="player-container"></div>
+            
+            <!-- Top-Left Video Logo (Watermark: Shows 30s on zoom/fullscreen/resize) -->
+            <div class="player-video-logo" id="player-video-logo" style="display: none;" title="MiềnTube - Tác giả Nguyễn Chí Miền">
+              <img src="icon.png" alt="MiềnTube" class="video-logo-img">
+              <div class="video-logo-text">
+                <span class="video-logo-title">MiềnTube</span>
+                <span class="video-logo-sub">100% Free VIP</span>
+              </div>
+            </div>
+
+            <!-- Quick Floating Player Overlay Controls -->
+            <div class="player-floating-bar" id="player-floating-bar">
+              <button class="player-ctrl-btn" id="ctrl-prev-btn" title="Bài Trước Đó">
+                <svg viewBox="0 0 24 24" class="yt-icon"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z" fill="currentColor"/></svg>
+              </button>
+              <button class="player-ctrl-btn" id="ctrl-playpause-btn" title="Phát / Tạm dừng">
+                <svg viewBox="0 0 24 24" class="yt-icon" id="playpause-icon"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" fill="currentColor"/></svg>
+              </button>
+              <button class="player-ctrl-btn" id="ctrl-next-btn" title="Bài Tiếp Theo">
+                <svg viewBox="0 0 24 24" class="yt-icon"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" fill="currentColor"/></svg>
+              </button>
+              <button class="player-ctrl-btn" id="ctrl-fullscreen-btn" title="Phóng To Toàn Màn Hình Hết Cỡ">
+                <svg viewBox="0 0 24 24" class="yt-icon"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z" fill="currentColor"/></svg>
+              </button>
+            </div>
+
+            <!-- On-screen Karaoke Recording & List Controls Group -->
+            <div class="player-rec-group" id="player-rec-group">
+              <button class="player-rec-btn" id="player-rec-btn" title="Thu âm giọng hát Karaoke (Bật / Tắt)">
+                <span class="rec-dot"></span>
+                <span class="rec-icon">🎙️</span>
+                <span class="rec-label" id="player-rec-label">Thu Âm</span>
+              </button>
+              <button class="player-rec-list-btn" id="player-rec-list-btn" title="Xem danh sách các bản thu âm">
+                <span class="rec-list-icon">📂</span>
+                <span class="rec-list-label">Bản Thu</span>
+                <span class="rec-list-badge" id="rec-list-badge" style="display: none;">0</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Mini Bar: Playback Newly Recorded Audio -->
+          <div class="recent-rec-bar" id="recent-rec-bar" style="display: none;">
+            <div class="recent-rec-info">
+              <span class="recent-rec-icon">🎤</span>
+              <div class="recent-rec-text-wrap">
+                <span class="recent-rec-title" id="recent-rec-title">Bản thu âm mới</span>
+                <span class="recent-rec-sub" id="recent-rec-sub">Đã lưu an toàn • Sẵn sàng nghe lại</span>
+              </div>
+            </div>
+            <div class="recent-rec-actions">
+              <button class="rec-act-btn rec-play-btn" id="recent-rec-play-btn" title="Nghe lại bản thu ngay">
+                <span id="recent-rec-play-icon">▶</span>
+                <span id="recent-rec-play-text">Nghe Lại</span>
+              </button>
+              <button class="rec-act-btn rec-open-btn" id="recent-rec-open-btn" title="Mở danh sách tất cả bản thu">📂 Danh Sách</button>
+              <button class="rec-act-btn rec-dl-btn" id="recent-rec-dl-btn" title="Tải file về máy">⬇ Tải Về</button>
+              <button class="rec-close-btn" id="recent-rec-close-btn" title="Đóng">✕</button>
+            </div>
+            <audio id="recent-rec-audio" preload="auto" style="display: none;"></audio>
+          </div>
+
+          <div class="video-info">
+            <h1 class="video-title" id="watch-title">Đang tải video...</h1>
+
+            <div class="video-actions-row">
+              <div class="channel-info">
+                <img class="channel-avatar-lg" id="watch-channel-avatar" src="icon.png" alt="Channel">
+                <div class="channel-text">
+                  <span class="channel-name-lg" id="watch-channel-name">Kênh YouTube</span>
+                  <span class="channel-subs" id="watch-channel-subs">Đăng ký kênh</span>
+                </div>
+              </div>
+
+              <div class="action-buttons">
+                <!-- Next / Prev Quick Buttons -->
+                <button class="action-pill-btn" id="btn-watch-prev" title="Bài Trước">
+                  <svg viewBox="0 0 24 24" class="yt-icon"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z" fill="currentColor"/></svg>
+                  <span>Lùi Bài</span>
+                </button>
+                <button class="action-pill-btn highlight-btn" id="btn-watch-next" title="Bài Kế Tiếp">
+                  <svg viewBox="0 0 24 24" class="yt-icon"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" fill="currentColor"/></svg>
+                  <span>Bài Kế</span>
+                </button>
+
+                <!-- Cast To TV Button -->
+                <button class="action-pill-btn" id="btn-watch-cast" title="Phát Lên TV">
+                  <svg viewBox="0 0 24 24" class="yt-icon"><path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 1.99-.9 1.99-2L23 5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z" fill="currentColor"/></svg>
+                  <span>Phát Lên TV</span>
+                </button>
+
+                <!-- Priority Next Button -->
+                <button class="action-pill-btn highlight-gold-btn" id="btn-watch-priority" title="Ưu tiên bài này phát kế tiếp">
+                  <svg viewBox="0 0 24 24" class="yt-icon" style="color: #ffb300;"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" fill="currentColor"/></svg>
+                  <span>Ưu Tiên</span>
+                </button>
+
+                <!-- Add to Queue Button -->
+                <button class="action-pill-btn" id="btn-watch-queue" title="Thêm vào danh sách chờ phát">
+                  <svg viewBox="0 0 24 24" class="yt-icon" style="color: #38ef7d;"><path d="M15 6H3v2h12V6zm0 4H3v2h12v-2zM3 16h8v-2H3v2zM17 6v8.18c-.31-.11-.65-.18-1-.18-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3V8h3V6h-5z" fill="currentColor"/></svg>
+                  <span>Bài Hát Chờ</span>
+                </button>
+
+                <!-- Favorite Button -->
+                <button class="action-pill-btn" id="btn-watch-fav" title="Yêu thích">
+                  <svg viewBox="0 0 24 24" class="yt-icon"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="currentColor"/></svg>
+                  <span>Yêu Thích</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Secondary Column: Up Next / Recommended List -->
+        <div class="secondary-column">
+          <div class="secondary-header-row">
+            <h3 class="secondary-title">Video Kế Tiếp & Đang Chờ</h3>
+          </div>
+          <div class="related-list" id="related-list"></div>
+          <div class="feed-load-more-section" id="related-load-more-section" style="margin: 10px 0;">
+            <button class="btn-load-more-next btn-load-more-sm" id="btn-related-load-more">
+              <svg viewBox="0 0 24 24" class="load-more-icon"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z" fill="currentColor"/></svg>
+              <span class="btn-load-more-label">Tiếp Theo • Xem Thêm Gợi Ý</span>
+            </button>
+          </div>
+          <div class="related-loader" id="related-loader">
+            <div class="spinner"></div>
+            <span>Đang tải video gợi ý...</span>
+          </div>
+          <div id="related-sentinel" class="feed-sentinel" style="height: 20px;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal: TV Remote & TV Receiver (Exact layout from user photo!) -->
+  <div class="modal-backdrop" id="tv-modal-backdrop" style="display: none;">
+    <div class="tv-modal" id="tv-modal">
+      <!-- Header -->
+      <div class="tv-modal-header">
+        <div class="tv-modal-status">
+          <div class="tv-status-dot" id="tv-status-dot"></div>
+          <div>
+            <div class="tv-status-title" id="tv-connection-title">CHƯA KẾT NỐI TV</div>
+            <div class="tv-status-sub">Trạng thái: Hoạt động thời gian thực • 0ms Delay</div>
+          </div>
+        </div>
+        <div class="tv-header-actions">
+          <button class="tv-disconnect-btn" id="tv-disconnect-btn" style="display: none;">Ngắt kết nối</button>
+          <button class="close-sheet-btn" id="close-tv-btn">✕</button>
+        </div>
+      </div>
+
+      <!-- 2 Tabs: Bàn Điều Khiển Remote & Tìm TV / Ghép Nối -->
+      <div class="tv-tabs-bar">
+        <button class="tv-tab-item active" id="tab-tv-remote" data-tvtab="remote">
+          <svg viewBox="0 0 24 24" class="yt-icon" style="width: 18px; height: 18px;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 14h-2v-2h2v2zm0-4h-2V7h2v5z" fill="currentColor"/></svg>
+          Bàn Điều Khiển Remote
+        </button>
+        <button class="tv-tab-item" id="tab-tv-pair" data-tvtab="pair">
+          <svg viewBox="0 0 24 24" class="yt-icon" style="width: 18px; height: 18px;"><path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 1.99-.9 1.99-2L23 5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z" fill="currentColor"/></svg>
+          Tìm TV & Ghép Nối
+        </button>
+      </div>
+
+      <!-- TV Tab 1: Remote Controller D-Pad -->
+      <div class="tv-tab-content" id="tv-remote-content">
+        <div class="dpad-container">
+          <div class="dpad-ring">
+            <button class="dpad-btn dpad-up" id="dpad-up" title="Lên">▲</button>
+            <button class="dpad-btn dpad-left" id="dpad-left" title="Trái">◀</button>
+            <button class="dpad-btn dpad-center" id="dpad-ok" title="OK">OK</button>
+            <button class="dpad-btn dpad-right" id="dpad-right" title="Phải">▶</button>
+            <button class="dpad-btn dpad-down" id="dpad-down" title="Xuống">▼</button>
+          </div>
+        </div>
+
+        <div class="remote-action-grid">
+          <button class="remote-action-btn" id="remote-back" title="Quay lại">
+            <svg viewBox="0 0 24 24" class="yt-icon"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" fill="currentColor"/></svg>
+            <span>Trở Về</span>
+          </button>
+          <button class="remote-action-btn" id="remote-playpause" title="Phát / Tạm dừng">
+            <svg viewBox="0 0 24 24" class="yt-icon"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" fill="currentColor"/></svg>
+            <span>Tạm Dừng</span>
+          </button>
+          <button class="remote-action-btn" id="remote-home" title="Trang chủ TV">
+            <svg viewBox="0 0 24 24" class="yt-icon"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" fill="currentColor"/></svg>
+            <span>Trang Chủ</span>
+          </button>
+          <button class="remote-action-btn" id="remote-voldown" title="Giảm âm lượng">
+            <svg viewBox="0 0 24 24" class="yt-icon"><path d="M18.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM5 9v6h4l5 5V4L9 9H5z" fill="currentColor"/></svg>
+            <span>Giảm Âm</span>
+          </button>
+          <button class="remote-action-btn" id="remote-volup" title="Tăng âm lượng">
+            <svg viewBox="0 0 24 24" class="yt-icon"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" fill="currentColor"/></svg>
+            <span>Tăng Âm</span>
+          </button>
+          <button class="remote-action-btn" id="remote-next" title="Bài kế tiếp trên TV">
+            <svg viewBox="0 0 24 24" class="yt-icon"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" fill="currentColor"/></svg>
+            <span>Bài Kế</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- TV Tab 2: Pair With TV & TV Receiver Mode -->
+      <div class="tv-tab-content" id="tv-pair-content" style="display: none;">
+
+        <!-- 1. CHẾ ĐỘ TV RECEIVER (ĐẦU THU TRÊN MÀN HÌNH NÀY) -->
+        <div class="tv-section-card receiver-card">
+          <div class="tv-card-header">
+            <div class="tv-card-title-group">
+              <svg viewBox="0 0 24 24" class="yt-icon" style="color: #00d2d3;"><path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 1.99-.9 1.99-2L23 5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z" fill="currentColor"/></svg>
+              <div>
+                <span class="receiver-title">CHẾ ĐỘ TV RECEIVER (ĐẦU THU)</span>
+                <div class="receiver-sub">Biến màn hình này thành Smart TV để các điện thoại cùng kết nối chọn bài</div>
+              </div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="tv-receiver-toggle">
+              <span class="slider round"></span>
+            </label>
+          </div>
+
+          <!-- Trạng thái khi TV Receiver Đang Bật -->
+          <div class="receiver-status-box" id="receiver-status-box" style="display: none;">
+            <div class="receiver-live-badge">
+              <span class="dot-green"></span>
+              <span id="receiver-live-text">ĐẦU THU ĐANG HOẠT ĐỘNG • SẴN SÀNG NHẬN LỆNH</span>
+            </div>
+            <div class="receiver-params-grid">
+              <div class="param-box">
+                <span class="param-label">ĐỊA CHỈ IP LAN</span>
+                <span class="param-value" id="receiver-ip-display">192.168.101.11</span>
+              </div>
+              <div class="param-box">
+                <span class="param-label">CỔNG (PORT)</span>
+                <span class="param-value">8888</span>
+              </div>
+              <div class="param-box pin-highlight">
+                <span class="param-label">MÃ PIN 6 SỐ</span>
+                <span class="param-value mono-pin" id="receiver-pin-display">829314</span>
+              </div>
+            </div>
+            <div class="receiver-qr-container">
+              <img id="receiver-qr-img" class="receiver-qr-img" src="" alt="Mã QR Kết Nối TV">
+              <div class="qr-info-wrap">
+                <span class="qr-hint">📱 Mở app MiềnTube trên điện thoại quét mã QR hoặc nhập IP & PIN để điều khiển ngay!</span>
+                <div class="receiver-clients-status" id="receiver-clients-status">
+                  <span class="client-dot"></span>
+                  <span id="receiver-clients-count">0 điện thoại đang kết nối</span>
+                </div>
+                <button class="btn-refresh-pin" id="btn-refresh-pin">🔄 Đổi Mã PIN Mới</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Trạng thái khi TV Receiver Đang Tắt -->
+          <div class="receiver-off-box" id="receiver-off-box">
+            <span class="receiver-off-hint">Chế độ Đầu thu đang tắt. Hãy bật công tắc phía trên nếu màn hình này là Smart TV / Màn hình phòng khách để phát nhạc từ xa.</span>
+          </div>
+        </div>
+
+        <!-- 2. TÌM TV TRONG CÙNG MẠNG WI-FI (TỰ ĐỘNG) -->
+        <div class="tv-section-card scan-card">
+          <div class="tv-card-header">
+            <div class="tv-card-title-group">
+              <svg viewBox="0 0 24 24" class="yt-icon" style="color: #38ef7d;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 14h-2v-2h2v2zm0-4h-2V7h2v5z" fill="currentColor"/></svg>
+              <div>
+                <span class="receiver-title">TÌM TV CÙNG MẠNG WI-FI (TỰ ĐỘNG)</span>
+                <div class="receiver-sub">Dò tìm các thiết bị MiềnTube TV / Box đang bật trong nhà</div>
+              </div>
+            </div>
+            <button class="btn-scan-tv" id="btn-scan-tv">
+              <span id="scan-btn-icon">🔍</span>
+              <span id="scan-btn-text">Quét Tìm TV</span>
+            </button>
+          </div>
+
+          <div id="tv-scan-loading" class="tv-scan-loading" style="display: none;">
+            <div class="spinner"></div>
+            <span>Đang quét các thiết bị TV trong mạng Wi-Fi (0-2s)...</span>
+          </div>
+
+          <div id="discovered-tvs-list" class="discovered-tvs-list">
+            <!-- Dynamic Discovered TV items inserted here -->
+          </div>
+        </div>
+
+        <!-- 3. GHÉP NỐI THỦ CÔNG (NHẬP IP & MÃ PIN) -->
+        <div class="tv-section-card manual-card">
+          <div class="receiver-header">
+            <svg viewBox="0 0 24 24" class="yt-icon" style="color: #f1c40f;"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg>
+            <span class="receiver-title">GHÉP NỐI THỦ CÔNG</span>
+          </div>
+
+          <!-- Saved TV Quick Card -->
+          <div class="saved-tv-card" id="saved-tv-card" style="display: none;">
+            <div class="saved-tv-info">
+              <span class="saved-tv-badge">TV ĐÃ GHI NHỚ</span>
+              <span class="saved-tv-ip" id="saved-tv-ip-text">192.168.101.9</span>
+            </div>
+            <button class="btn-quick-connect" id="btn-reconnect-saved">Kết Nối Ngay</button>
+          </div>
+
+          <!-- IP Address Field -->
+          <div class="tv-input-box">
+            <div class="tv-input-icon">
+              <svg viewBox="0 0 24 24" class="yt-icon"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" fill="currentColor"/></svg>
+            </div>
+            <input type="text" id="tv-ip-input" class="tv-input-field" placeholder="Địa chỉ IP của TV (Ví dụ: 192.168.101.9)">
+          </div>
+
+          <!-- PIN Field -->
+          <div class="tv-input-box">
+            <div class="tv-input-icon">
+              <svg viewBox="0 0 24 24" class="yt-icon"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z" fill="currentColor"/></svg>
+            </div>
+            <input type="text" id="tv-pin-input" class="tv-input-field mono-pin" placeholder="Mã PIN 6 số trên màn hình TV (Ví dụ: 958280)" maxlength="6">
+          </div>
+
+          <div class="tv-auto-save-hint">
+            <svg viewBox="0 0 24 24" class="yt-icon" style="color: #2ecc71; width: 16px; height: 16px;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" fill="currentColor"/></svg>
+            <span>Tự động ghi nhớ địa chỉ IP & Mã PIN TV khi kết nối thành công</span>
+          </div>
+
+          <!-- Big Gold Button: Ghép Nối Với TV -->
+          <button class="btn-pair-gold" id="btn-pair-tv">
+            <svg viewBox="0 0 24 24" class="yt-icon" style="width: 20px; height: 20px;"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="currentColor"/></svg>
+            <span>Ghép Nối Với TV</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Vietnamese Voice Search -->
+  <div class="modal-backdrop" id="voice-modal-backdrop" style="display: none;">
+    <div class="voice-modal">
+      <div class="voice-wave-container">
+        <div class="voice-pulse-ring"></div>
+        <div class="voice-mic-circle">
+          <svg viewBox="0 0 24 24" class="yt-icon" style="width: 36px; height: 36px; color: #fff;"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z" fill="currentColor"/></svg>
+        </div>
+      </div>
+      <h3 class="voice-title" id="voice-status-text">Đang lắng nghe giọng nói...</h3>
+      <p class="voice-hint">Hãy nói tên bài hát, ca sĩ hoặc thể loại bạn muốn nghe (Ví dụ: "Karaoke Hoa Nở Không Màu", "Nhạc trẻ remix sôi động")</p>
+      <div class="voice-transcript" id="voice-transcript"></div>
+      <button class="voice-cancel-btn" id="voice-cancel-btn">Hủy bỏ</button>
+    </div>
+  </div>
+
+  <!-- Modal: Sleep Timer -->
+  <div class="modal-backdrop" id="timer-modal-backdrop" style="display: none;">
+    <div class="timer-dialog">
+      <div class="timer-header">
+        <h3 class="timer-title">Hẹn Giờ Tắt Ứng Dụng</h3>
+        <button class="close-sheet-btn" id="close-timer-btn">✕</button>
+      </div>
+      <p class="timer-subtitle">Tự động dừng phát nhạc & tiết kiệm điện sau khoảng thời gian đã chọn:</p>
+      <div class="timer-options-list">
+        <button class="timer-opt-btn" data-minutes="15">15 Phút</button>
+        <button class="timer-opt-btn" data-minutes="30">30 Phút</button>
+        <button class="timer-opt-btn" data-minutes="45">45 Phút</button>
+        <button class="timer-opt-btn" data-minutes="60">60 Phút (1 Tiếng)</button>
+        <button class="timer-opt-btn" data-minutes="90">90 Phút</button>
+        <button class="timer-opt-btn cancel-timer" data-minutes="0">Tắt Hẹn Giờ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: About App & Author -->
+  <div class="modal-backdrop" id="options-modal-backdrop" style="display: none;">
+    <div class="options-sheet" id="options-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 class="sheet-title">MiềnTube & Tivi VIP</h3>
+        <button class="close-sheet-btn" id="close-options-btn">✕</button>
+      </div>
+      
+      <div class="sheet-content">
+        <!-- Author Info Card -->
+        <div class="author-info-card" style="border: 1.5px solid #ffb300; background: linear-gradient(135deg, rgba(255,179,0,0.12), rgba(229,9,20,0.12)); border-radius: 16px; padding: 14px;">
+          <img src="author_avatar.jpg" alt="Nguyễn Chí Miền" class="author-avatar" style="border: 2.5px solid #ffb300; object-fit: cover; width: 68px; height: 68px; border-radius: 50%;">
+          <div class="author-details">
+            <div class="author-name" style="font-size: 16px; font-weight: 800; color: #fff;">Nguyễn Chí Miền <span style="color: #00e5ff; font-size: 14px;">✔</span></div>
+            <div class="author-role" style="color: #ffb300; font-weight: 700; font-size: 12px;">Tác giả phát triển ứng dụng MiềnTube & Tivi VIP</div>
+            <div style="color: #ffd700; font-size: 12px; font-weight: 700; margin: 4px 0;">"Tác giả Nguyễn Chí Miền"</div>
+            <div class="author-features">Phóng to toàn màn hình • Tìm kiếm giọng nói • Phòng hát Karaoke • TV Receiver Remote • Hẹn giờ thông minh</div>
+          </div>
+        </div>
+
+        <div class="sheet-item" id="toggle-video-logo-item" style="cursor: pointer;">
+          <div class="sheet-item-icon" style="color: #00e5ff;">
+            <svg viewBox="0 0 24 24" class="yt-icon"><path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 1.99-.9 1.99-2L23 5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z" fill="currentColor"/></svg>
+          </div>
+          <div class="sheet-item-text">
+            <div class="sheet-item-title">Logo Góc Trái Video</div>
+            <div class="sheet-item-desc">Hiện 30s logo MiềnTube ở góc trái trên khi phóng to, thu nhỏ hoặc chuyển bài</div>
+          </div>
+          <input type="checkbox" id="video-logo-checkbox" checked style="width: 22px; height: 22px; accent-color: #e50914; cursor: pointer;">
+        </div>
+
+        <div class="sheet-item" id="toggle-tribute-banner-item" style="cursor: pointer;">
+          <div class="sheet-item-icon" style="color: #ffd700;">
+            <svg viewBox="0 0 24 24" class="yt-icon"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" fill="currentColor"/></svg>
+          </div>
+          <div class="sheet-item-text">
+            <div class="sheet-item-title">Chữ Chạy Tri Ân & Chúc Mừng AI</div>
+            <div class="sheet-item-desc">Chạy dòng chữ tri ân tác giả và câu chúc AI mỗi 10 phút</div>
+          </div>
+          <input type="checkbox" id="tribute-banner-checkbox" checked style="width: 22px; height: 22px; accent-color: #e50914; cursor: pointer;">
+        </div>
+
+        <div class="sheet-item" id="open-tv-from-menu">
+          <div class="sheet-item-icon">
+            <svg viewBox="0 0 24 24" class="yt-icon"><path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 1.99-.9 1.99-2L23 5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z" fill="currentColor"/></svg>
+          </div>
+          <div class="sheet-item-text">
+            <div class="sheet-item-title">Kết Nối & Điều Khiển Smart TV</div>
+            <div class="sheet-item-desc">Ghép nối TV trong mạng Wi-Fi, điều khiển từ xa, quét QR</div>
+          </div>
+        </div>
+
+        <div class="sheet-item" id="open-timer-from-menu">
+          <div class="sheet-item-icon">
+            <svg viewBox="0 0 24 24" class="yt-icon"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42C16.07 4.74 14.12 4 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9 9-4.03 9-9c0-2.12-.74-4.07-1.97-5.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z" fill="currentColor"/></svg>
+          </div>
+          <div class="sheet-item-text">
+            <div class="sheet-item-title">Hẹn Giờ Tắt</div>
+            <div class="sheet-item-desc">Cài đặt tự động dừng phát nhạc sau 15-90 phút</div>
+          </div>
+        </div>
+
+        <div class="sheet-item" id="check-app-update-item" style="cursor: pointer;">
+          <div class="sheet-item-icon" style="color: #00f0ff;">
+            <svg viewBox="0 0 24 24" class="yt-icon"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z" fill="currentColor"/></svg>
+          </div>
+          <div class="sheet-item-text">
+            <div class="sheet-item-title">Kiểm Tra Cập Nhật Phiên Bản Mới</div>
+            <div class="sheet-item-desc" id="current-version-label">Bản hiện tại v2.5.5 • Tự động update khi có bản mới trên GitHub</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Auto Update Alert -->
+  <div class="modal-backdrop" id="update-modal-backdrop" style="display: none; z-index: 99999;">
+    <div class="options-sheet update-sheet" id="update-sheet" style="max-width: 480px;">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 class="sheet-title" style="display: flex; align-items: center; gap: 8px;">
+          <span id="update-modal-title">🚀 Bản Cập Nhật Mới</span>
+          <span class="badge" id="update-new-version-badge" style="background: #ff0055; color: #fff; padding: 2px 8px; border-radius: 6px; font-size: 12px;">v2.5.5</span>
+        </h3>
+        <button class="close-sheet-btn" id="close-update-btn">✕</button>
+      </div>
+      <div class="sheet-content" style="padding: 16px 20px;">
+        <div id="update-status-desc" style="font-size: 13px; color: #aaa; margin-bottom: 10px;">
+          Phiên bản hiện tại: <strong id="update-current-version-text" style="color: #fff;">v2.5.5</strong> • Đã có bản mới trên GitHub!
+        </div>
+        <div id="update-changelog-header" style="font-size: 13px; font-weight: 700; color: #00f0ff; margin-bottom: 6px;">Có gì mới trong bản này:</div>
+        <div id="update-changelog-box" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 12px; font-size: 13px; color: #ddd; max-height: 180px; overflow-y: auto; line-height: 1.6; white-space: pre-wrap; margin-bottom: 18px;">
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <a id="update-download-primary-btn" href="#" target="_blank" class="btn" style="background: linear-gradient(135deg, #ff0055, #ff7700); color: #fff; padding: 14px 20px; border-radius: 14px; text-decoration: none; font-weight: 700; text-align: center; box-shadow: 0 4px 20px rgba(255,0,85,0.4); display: flex; align-items: center; justify-content: center; gap: 8px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+            <span id="update-btn-label">Tải &amp; Cập Nhật Ngay</span>
+          </a>
+          <button id="update-dismiss-btn" class="btn" style="background: rgba(255,255,255,0.08); color: #bbb; border: 1px solid rgba(255,255,255,0.15); padding: 12px 20px; border-radius: 14px; cursor: pointer; font-weight: 600;">
+            Để Sau
+          </button>
+        </div>
+        <div style="text-align: center; margin-top: 12px; font-size: 11px; color: #777;">
+          Tải chính thức từ GitHub Releases • chimien581/MienTube-Release
+        </div>
+      </div>
+    </div>
+  </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MiềnTube Author Corner Floating Badge (Hiển thị 30s sau khi dòng chữ chạy xong) -->
+  <div id="smart-tube-corner-badge" class="smart-tube-corner-badge" style="display: none;" title="Tác giả Nguyễn Chí Miền - MiềnTube">
+    <img src="author_avatar.jpg" alt="Tác giả Nguyễn Chí Miền" class="corner-avatar-img">
+    <button id="close-corner-badge-btn" class="close-corner-badge-btn" title="Đóng">✕</button>
+  </div>
+
+  <!-- Modal: Danh Sách Các Bản Thu Âm Karaoke -->
+  <div class="modal-backdrop" id="recordings-modal-backdrop" style="display: none;">
+    <div class="recordings-sheet" id="recordings-sheet">
+      <div class="sheet-header">
+        <div class="recordings-sheet-title-group">
+          <span style="font-size: 22px;">🎙️</span>
+          <h3 class="sheet-title" style="color: #ffd700; font-weight: 800;">BẢN THU ÂM TIẾNG HÁT KARAOKE</h3>
+        </div>
+        <button class="close-sheet-btn" id="close-recordings-btn">✕</button>
+      </div>
+      <div class="recordings-sheet-content">
+        <div class="recordings-empty" id="recordings-empty" style="display: none;">
+          <div class="recordings-empty-icon">🎵</div>
+          <p>Chưa có bản thu âm nào.<br>Hãy bấm nút <strong>Thu Âm (🎙️)</strong> trên màn hình phát khi hát Karaoke để lưu lại giọng ca của bạn!</p>
+        </div>
+        <div class="recordings-list" id="recordings-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Tùy Chọn Bài Hát (Hát Ngay, Ưu Tiên, Bài Hát Chờ, Lên TV...) -->
+  <div class="modal-backdrop" id="song-action-modal" style="display: none;">
+    <div class="song-sheet" id="song-sheet">
+      <div class="song-sheet-header">
+        <img id="song-sheet-thumb" src="icon.png" alt="Thumbnail" class="song-sheet-thumb">
+        <div class="song-sheet-meta">
+          <h4 id="song-sheet-title" class="song-sheet-title">Tên Bài Hát</h4>
+          <span id="song-sheet-channel" class="song-sheet-channel">Kênh</span>
+        </div>
+        <button class="close-sheet-btn" id="close-song-sheet-btn">✕</button>
+      </div>
+      <div class="song-sheet-options">
+        <button class="song-opt-btn opt-play" id="opt-song-play">
+          <span class="song-opt-icon">▶</span>
+          <div class="song-opt-text">
+            <strong>Hát Ngay (Phát Ngay)</strong>
+            <span>Phát bài hát này ngay lập tức</span>
+          </div>
+        </button>
+        <button class="song-opt-btn opt-priority" id="opt-song-priority">
+          <span class="song-opt-icon" style="color: #ffb300;">⭐</span>
+          <div class="song-opt-text">
+            <strong>Ưu Tiên Phát Tiếp Theo</strong>
+            <span>Đưa bài này lên đầu danh sách bài hát chờ</span>
+          </div>
+        </button>
+        <button class="song-opt-btn opt-queue" id="opt-song-queue">
+          <span class="song-opt-icon" style="color: #2ecc71;">⏳</span>
+          <div class="song-opt-text">
+            <strong>Thêm Vào Bài Hát Chờ</strong>
+            <span>Xếp bài này vào hàng đợi chờ phát</span>
+          </div>
+        </button>
+        <button class="song-opt-btn opt-tv-play" id="opt-song-tv-play">
+          <span class="song-opt-icon" style="color: #00d2d3;">📺</span>
+          <div class="song-opt-text">
+            <strong>Phát Ngay Lên Smart TV</strong>
+            <span>Chiếu bài hát trực tiếp lên màn hình TV</span>
+          </div>
+        </button>
+        <button class="song-opt-btn opt-tv-priority" id="opt-song-tv-priority">
+          <span class="song-opt-icon" style="color: #f39c12;">🌟</span>
+          <div class="song-opt-text">
+            <strong>Ưu Tiên Phát Tiếp Trên TV</strong>
+            <span>Đưa lên đầu danh sách chờ của Smart TV</span>
+          </div>
+        </button>
+        <button class="song-opt-btn opt-tv-queue" id="opt-song-tv-queue">
+          <span class="song-opt-icon" style="color: #27ae60;">➕</span>
+          <div class="song-opt-text">
+            <strong>Thêm Vào Hàng Đợi TV</strong>
+            <span>Thêm bài vào danh sách đợi của TV</span>
+          </div>
+        </button>
+        <button class="song-opt-btn opt-fav" id="opt-song-fav">
+          <span class="song-opt-icon" style="color: #ff3b30;">❤️</span>
+          <div class="song-opt-text">
+            <strong id="opt-song-fav-text">Thêm Vào Yêu Thích</strong>
+            <span>Lưu vào danh sách bài hát yêu thích</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MiềnTube Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

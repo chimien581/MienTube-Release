@@ -1,0 +1,46 @@
+========================================================================
+           HƯỚNG DẪN SỬ DỤNG & CÀI ĐẶT MIỀNTUBE & TIVI (v2.5.6)
+                      Tác giả: Nguyễn Chí Miền
+========================================================================
+
+I. GIỚI THIỆU PHẦN MỀM:
+MiềnTube & Tivi là ứng dụng giải trí đỉnh cao hoàn toàn miễn phí do tác giả Nguyễn Chí Miền phát triển:
+- 100% Không Quảng Cáo: Xem video và nghe nhạc sạch hoàn toàn, không quảng cáo chèn đầu hay giữa bài.
+- Hát Karaoke Arirang: Lời bài hát chạy từng chữ (sweep) mượt mà 60fps chuẩn phòng thu chuyên nghiệp.
+- Truyền Hình Trực Tuyến & Phim Chiếu Rạp: Tuyển chọn hàng ngàn kênh TV và phim bom tấn Full HD.
+- Điều Khiển & Đồng Bộ TV (Live Screen Mirroring): Điện thoại điều khiển hiển thị song song màn hình TV đang phát với độ trễ cực thấp.
+- Tìm Kiếm Bằng Giọng Nói: Tự động lọc tiếng ca sĩ đang hát, nhận diện lệnh "OK", "Tìm", "Tìm kiếm".
+- Tự Động Cập Nhật Trực Tiếp Từ GitHub (In-App Auto Updater):
+  Kho lưu trữ chính thức: https://github.com/chimien581/MienTube
+  Cổng cài đặt trực tuyến: https://chimien581.github.io/MienTube-Release/
+
+========================================================================
+II. DANH SÁCH CÁC TỆP ĐÓNG GÓI TRONG THƯ MỤC NÀY (v2.5.6):
+
+1. MienTube_Universal.apk:
+   - Bản cài đặt toàn năng cho mọi điện thoại, máy tính bảng Android và Smart TV thông dụng.
+
+2. MienTube_MBOX_SmartTV.apk:
+   - Bản tối ưu hóa riêng cho Android TV Box, Smart TV Box (MBOX) điều khiển remote cực nhạy.
+
+3. MienTube_Android64.apk & MienTube_Android32.apk:
+   - Bản chuyên biệt kiến trúc ARM64 (cho máy mới) và ARM32 (cho máy cũ), siêu nhẹ và tiết kiệm RAM.
+
+4. MienTube_MacBook.dmg:
+   - File đĩa ảnh cài đặt cho macOS (hỗ trợ cả Apple Silicon M1/M2/M3/M4 và chip Intel).
+   - Kéo thả icon MiềnTube vào thư mục Applications để dùng ngay.
+
+5. MienTube_MacBook.zip:
+   - File nén chạy trực tiếp cho macOS không cần cài đặt.
+
+6. MienTube_iOS.ipa & MienTube-iOS.mobileconfig:
+   - Bản dành riêng cho iPhone / iPad (tương thích iOS 14.0 đến iOS 18.x).
+   - Cách 1 (Cài đặt 1 chạm nhanh): Mở Safari tải file MienTube-iOS.mobileconfig > Vào Cài đặt (Settings) > Đã tải về hồ sơ > Bấm Cài đặt.
+   - Cách 2 (Cài đặt OTA không dây): Mở Safari truy cập trang install-ios.html để cài qua link OTA.
+   - Cách 3 (Cài file IPA Native): Sử dụng AltStore, SideStore, TrollStore, Scarlet, 3uTools cài file MienTube_iOS.ipa.
+
+========================================================================
+III. GHI CHÚ BẢO MẬT & KẾT NỐI:
+- Các thiết bị cùng mạng Wi-Fi có thể kết nối ghép đôi nhanh chóng qua mã PIN hoặc quét mã QR.
+- Ứng dụng hoàn toàn miễn phí, phi lợi nhuận, phục vụ nhu cầu giải trí và ca hát của cộng đồng.
+========================================================================

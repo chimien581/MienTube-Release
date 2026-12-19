@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Cài đặt MiềnTube &amp; Tivi VIP cho iPhone &amp; iPad (iOS)</title>
+  <link rel="icon" href="icon.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090a0f;
+      --card-bg: rgba(255, 255, 255, 0.05);
+      --card-border: rgba(255, 255, 255, 0.1);
+      --primary: #ff0055;
+      --primary-glow: rgba(255, 0, 85, 0.4);
+      --accent: #00f0ff;
+      --text: #ffffff;
+      --text-dim: #9aa0a6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 50% 10%, #1a1a2e 0%, var(--bg) 100%);
+      color: var(--text);
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px;
+    }
+    .container {
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+    }
+    .logo-badge {
+      width: 88px;
+      height: 88px;
+      border-radius: 22px;
+      box-shadow: 0 8px 32px var(--primary-glow);
+      margin-bottom: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+    }
+    h1 {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+    }
+    h1 span {
+      background: linear-gradient(135deg, #ff0055, #ff7700);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle {
+      font-size: 14px;
+      color: var(--text-dim);
+      margin-bottom: 24px;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 16px;
+      text-align: left;
+    }
+    .card h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card p {
+      font-size: 13px;
+      color: var(--text-dim);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: none;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #ff0055, #ff5500);
+      color: #fff;
+      box-shadow: 0 4px 20px var(--primary-glow);
+    }
+    .btn-primary:active { transform: scale(0.98); opacity: 0.9; }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    .btn-secondary:active { transform: scale(0.98); background: rgba(255, 255, 255, 0.15); }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: rgba(0, 240, 255, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(0, 240, 255, 0.3);
+    }
+    .steps {
+      margin-top: 10px;
+      padding-left: 18px;
+      font-size: 12px;
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+    .footer {
+      margin-top: 24px;
+      font-size: 12px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img src="icon.png" alt="MiềnTube & Tivi VIP" class="logo-badge">
+    <h1>MiềnTube <span>&amp; Tivi VIP iOS</span></h1>
+    <p class="subtitle">Bản dành riêng cho iPhone &amp; iPad (iOS 14.0 - 18.x) • Tác giả Nguyễn Chí Miền</p>
+
+    <!-- Phương thức 1: Cài đặt tức thì qua WebClip Profile -->
+    <div class="card">
+      <h3>
+        <span>🍏 Cách 1: Cài đặt tức thì (WebClip)</span>
+        <span class="badge">Khuyên dùng</span>
+      </h3>
+      <p>Không cần máy tính, không cần tài khoản nhà phát triển hay jailbreak. Chỉ mất 5 giây để đưa MiềnTube &amp; Tivi lên màn hình chính với biểu tượng riêng biệt và chạy toàn màn hình.</p>
+      <a href="MienTube-iOS.mobileconfig" class="btn btn-primary">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+        Tải Cấu Hình Cài Đặt (WebClip Profile)
+      </a>
+      <a href="itms-services://?action=download-manifest&url=https://raw.githubusercontent.com/chimien581/MienTube-Release/main/manifest.plist" class="btn btn-primary" style="margin-top: 10px; background: linear-gradient(135deg, #00f0ff, #0077ff); color: #050b14; box-shadow: 0 4px 20px rgba(0, 240, 255, 0.4);">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/></svg>
+        Cài Đặt Trực Tiếp Không Dây (OTA Safari)
+      </a>
+      <ol class="steps">
+        <li>Bấm nút tải cấu hình ở trên và chọn <strong>Cho phép (Allow)</strong>.</li>
+        <li>Vào <strong>Cài đặt (Settings)</strong> trên iPhone &gt; <strong>Đã tải về hồ sơ</strong> &gt; Bấm <strong>Cài đặt (Install)</strong>.</li>
+        <li>Biểu tượng <strong>MiềnTube VIP</strong> sẽ xuất hiện ngay trên Màn hình chính!</li>
+      </ol>
+    </div>
+
+    <!-- Phương thức 2: Tải file IPA -->
+    <div class="card">
+      <h3>
+        <span>📲 Cách 2: Tải file IPA Native</span>
+        <span class="badge">Sideload</span>
+      </h3>
+      <p>Dành cho các bạn muốn cài file IPA trực tiếp qua AltStore, SideStore, TrollStore, Sideloadly, Esign, Scarlet hoặc 3uTools.</p>
+      <a href="https://github.com/chimien581/MienTube-Release/releases/download/v2.5.6/MienTube_iOS.ipa" class="btn btn-secondary">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14v-4H8l4-4 4 4h-3v4h-2z"/></svg>
+        Tải file MienTube_iOS.ipa (v2.5.6)
+      </a>
+    </div>
+
+    <!-- Phương thức 3: Mở bản Web PWA -->
+    <div class="card">
+      <h3>
+        <span>🌐 Cách 3: Thêm vào Màn hình chính từ Safari</span>
+      </h3>
+      <p>Mở trực tiếp trên Safari, bấm nút <strong>Chia sẻ (Share)</strong> ở thanh dưới và chọn <strong>"Thêm vào MH chính" (Add to Home Screen)</strong>.</p>
+      <a href="https://chimien581.github.io/MienTube-Release/" class="btn btn-secondary">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+        Mở Trực Tiếp Trình Duyệt Web
+      </a>
+    </div>
+
+    <div class="footer">
+      MiềnTube &amp; Tivi VIP • Phát triển bởi Nguyễn Chí Miền<br>
+      Tương thích iOS 14.0 trở lên (iPhone &amp; iPad)
+    </div>
+  </div>
+</body>
+</html>

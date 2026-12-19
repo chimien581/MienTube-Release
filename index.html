@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0e17">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="MiềnTube">
+  <title>MiềnTube & Tivi - Cổng Cài Đặt Online Mọi Phiên Bản (Nguyễn Chí Miền)</title>
+  <link rel="icon" href="icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07090e;
+      --card-bg: rgba(20, 26, 42, 0.65);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --card-hover: rgba(30, 40, 65, 0.85);
+      --primary: #ff0055;
+      --primary-glow: rgba(255, 0, 85, 0.35);
+      --cyan: #00f0ff;
+      --cyan-glow: rgba(0, 240, 255, 0.3);
+      --green: #00ffaa;
+      --gold: #ffb700;
+      --text: #f0f4fc;
+      --text-muted: #8e9bb0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(ellipse at 50% 0%, #161c30 0%, #07090e 70%);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 32px 16px 64px;
+      overflow-x: hidden;
+    }
+    .container {
+      max-width: 960px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+    .app-icon {
+      width: 104px;
+      height: 104px;
+      border-radius: 26px;
+      box-shadow: 0 12px 40px var(--primary-glow), 0 0 20px rgba(0, 240, 255, 0.2);
+      border: 2px solid rgba(255, 255, 255, 0.15);
+      margin-bottom: 20px;
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+    h1 span.gradient-text {
+      background: linear-gradient(135deg, #ff0055, #ff7700, #00f0ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .author-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 183, 0, 0.12);
+      border: 1px solid rgba(255, 183, 0, 0.3);
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .subtitle {
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 580px;
+      line-height: 1.6;
+      margin: 0 auto 16px;
+    }
+    .tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--cyan);
+    }
+    .pill.green { color: var(--green); border-color: rgba(0, 255, 170, 0.25); }
+    .pill.pink { color: var(--primary); border-color: rgba(255, 0, 85, 0.25); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+      width: 100%;
+      margin-bottom: 36px;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 24px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+    .card:hover {
+      background: var(--card-hover);
+      border-color: rgba(0, 240, 255, 0.3);
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4), 0 0 24px var(--cyan-glow);
+    }
+    .card:hover::before { opacity: 1; }
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .card-title h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .card-title .badge {
+      font-size: 11px;
+      color: var(--cyan);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .card-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 18px;
+      flex-grow: 1;
+    }
+    .card-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #ff0055, #ff5500);
+      color: #fff;
+      box-shadow: 0 4px 16px var(--primary-glow);
+    }
+    .btn-primary:hover {
+      box-shadow: 0 6px 24px rgba(255, 0, 85, 0.55);
+      transform: scale(1.02);
+    }
+    .btn-cyan {
+      background: linear-gradient(135deg, #00f0ff, #0077ff);
+      color: #040914;
+      box-shadow: 0 4px 16px var(--cyan-glow);
+    }
+    .btn-cyan:hover {
+      box-shadow: 0 6px 24px rgba(0, 240, 255, 0.55);
+      transform: scale(1.02);
+    }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.06);
+      color: #f0f4fc;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+    .file-size {
+      font-size: 11px;
+      opacity: 0.75;
+      font-weight: 500;
+    }
+
+    .guide-section {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 28px;
+      backdrop-filter: blur(16px);
+      margin-bottom: 32px;
+    }
+    .guide-section h2 {
+      font-size: 20px;
+      margin-bottom: 16px;
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .guide-item {
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 14px;
+      padding: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .guide-item h4 {
+      font-size: 14px;
+      color: #fff;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .guide-item ol {
+      padding-left: 18px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    .footer a {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+    .footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    
+    <!-- Header -->
+    <header class="header">
+      <img src="icon.png" alt="MiềnTube Logo" class="app-icon">
+      <div class="author-badge">✨ Tác Giả: Nguyễn Chí Miền</div>
+      <h1><span class="gradient-text">MiềnTube &amp; Tivi v2.5.6</span></h1>
+      <p class="subtitle">Ứng dụng xem YouTube không quảng cáo, Karaoke Arirang sweep 60fps, Truyền hình trực tuyến và Đồng bộ TV Live Screen Mirroring.</p>
+      
+      <div class="tags-row">
+        <span class="pill green">🛡️ 100% Không Quảng Cáo</span>
+        <span class="pill pink">🎤 Karaoke Chữ Chạy 60fps</span>
+        <span class="pill">📺 Live TV &amp; Remote Mirroring</span>
+        <span class="pill green">🔄 Auto-Update Trực Tiếp GitHub</span>
+      </div>
+    </header>
+
+    <!-- Grid download cards -->
+    <div class="grid">
+
+      <!-- Card 1: Android Universal -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">📱</div>
+          <div class="card-title">
+            <h3>Android Toàn Năng</h3>
+            <span class="badge">Universal APK</span>
+          </div>
+        </div>
+        <p class="card-desc">Bản cài đặt toàn năng chạy hoàn hảo trên mọi điện thoại, máy tính bảng Android và Smart TV (Samsung, Sony, LG, Casper, TCL,...).</p>
+        <div class="card-buttons">
+          <a href="https://github.com/chimien581/MienTube-Release/releases/download/v2.5.6/MienTube_Universal.apk" class="btn btn-primary">
+            <span>Tải Universal.apk</span>
+            <span class="file-size">(66.4 MB)</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 2: Smart TV Box & MBOX -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">📺</div>
+          <div class="card-title">
+            <h3>MBOX &amp; Smart TV</h3>
+            <span class="badge">Tối Ưu Box TV</span>
+          </div>
+        </div>
+        <p class="card-desc">Giao diện điều hướng bằng remote điều khiển từ xa, hiển thị sắc nét trên màn hình lớn 4K/FullHD và âm thanh vòm chuẩn rạp.</p>
+        <div class="card-buttons">
+          <a href="https://github.com/chimien581/MienTube-Release/releases/download/v2.5.6/MienTube_MBOX_SmartTV.apk" class="btn btn-cyan">
+            <span>Tải MBOX_SmartTV.apk</span>
+            <span class="file-size">(66.4 MB)</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 3: Android ARM64 & ARM32 -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">⚡</div>
+          <div class="card-title">
+            <h3>Android Chuyên Biệt</h3>
+            <span class="badge">Siêu Nhẹ &amp; Mượt</span>
+          </div>
+        </div>
+        <p class="card-desc">Bản tách riêng kiến trúc tối ưu CPU giúp máy chạy mượt hơn, giảm 60% dung lượng so với bản Universal.</p>
+        <div class="card-buttons">
+          <a href="https://github.com/chimien581/MienTube-Release/releases/download/v2.5.6/MienTube_Android64.apk" class="btn btn-outline">
+            <span>Bản 64-bit (arm64-v8a)</span>
+            <span class="file-size">(27.4 MB)</span>
+          </a>
+          <a href="https://github.com/chimien581/MienTube-Release/releases/download/v2.5.6/MienTube_Android32.apk" class="btn btn-outline">
+            <span>Bản 32-bit (armeabi-v7a)</span>
+            <span class="file-size">(25.2 MB)</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 4: Apple macOS -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">💻</div>
+          <div class="card-title">
+            <h3>Apple macOS</h3>
+            <span class="badge">MacBook &amp; iMac</span>
+          </div>
+        </div>
+        <p class="card-desc">Tương thích cả Apple Silicon (M1, M2, M3, M4) và chip Intel. Kéo thả vào Applications để sử dụng ngay lập tức.</p>
+        <div class="card-buttons">
+          <a href="https://github.com/chimien581/MienTube-Release/releases/download/v2.5.6/MienTube_MacBook.dmg" class="btn btn-primary">
+            <span>Tải Bộ Cài .DMG</span>
+            <span class="file-size">(29.5 MB)</span>
+          </a>
+          <a href="https://github.com/chimien581/MienTube-Release/releases/download/v2.5.6/MienTube_MacBook.zip" class="btn btn-outline">
+            <span>Tải File Nén .ZIP</span>
+            <span class="file-size">(69.2 MB)</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 5: Apple iOS (iPhone & iPad) -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">🍏</div>
+          <div class="card-title">
+            <h3>Apple iOS</h3>
+            <span class="badge">iPhone &amp; iPad</span>
+          </div>
+        </div>
+        <p class="card-desc">Cài đặt 1 chạm không cần máy tính qua WebClip Profile hoặc file IPA cho AltStore, TrollStore, Scarlet.</p>
+        <div class="card-buttons">
+          <a href="MienTube-iOS.mobileconfig" class="btn btn-primary">
+            <span>Cài Đặt 1 Chạm (.mobileconfig)</span>
+          </a>
+          <a href="install-ios.html" class="btn btn-cyan">
+            <span>Xem Cổng Cài Đặt iOS Riêng</span>
+          </a>
+          <a href="https://github.com/chimien581/MienTube-Release/releases/download/v2.5.6/MienTube_iOS.ipa" class="btn btn-outline">
+            <span>Tải File Native .IPA</span>
+            <span class="file-size">(11.1 MB)</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 6: Trình Duyệt Web Online -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">🌐</div>
+          <div class="card-title">
+            <h3>Web Trực Tuyến</h3>
+            <span class="badge">Không Cần Cài Đặt</span>
+          </div>
+        </div>
+        <p class="card-desc">Nghe nhạc, hát Karaoke và xem video không quảng cáo trực tiếp trên trình duyệt Web (Chrome, Safari, Edge, Cốc Cốc,...).</p>
+        <div class="card-buttons">
+          <a href="player.html" target="_blank" class="btn btn-cyan">
+            <span>Mở Trực Tiếp Trình Duyệt Web</span>
+          </a>
+          <a href="https://github.com/chimien581/MienTube" target="_blank" class="btn btn-outline">
+            <span>Xem Mã Nguồn GitHub</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Hướng Dẫn Cài Đặt -->
+    <section class="guide-section">
+      <h2>📖 Hướng Dẫn Cài Đặt Nhanh</h2>
+      <div class="guide-grid">
+        <div class="guide-item">
+          <h4>📱 Cài Đặt Trên Android / TV</h4>
+          <ol>
+            <li>Bấm tải file <strong>Universal.apk</strong> hoặc <strong>MBOX.apk</strong>.</li>
+            <li>Mở file tải về &gt; Bấm <strong>Cài đặt (Install)</strong>.</li>
+            <li>Nếu máy hỏi cho phép cài đặt nguồn không xác định, chọn <strong>Bật (Cho phép)</strong>.</li>
+            <li>Mở MiềnTube thưởng thức ngay!</li>
+          </ol>
+        </div>
+
+        <div class="guide-item">
+          <h4>🍏 Cài Đặt Trên iPhone / iPad</h4>
+          <ol>
+            <li>Bấm nút <strong>Cài Đặt 1 Chạm (.mobileconfig)</strong> ở trên Safari.</li>
+            <li>Chọn <strong>Cho phép (Allow)</strong> tải hồ sơ cấu hình.</li>
+            <li>Mở <strong>Cài đặt (Settings)</strong> &gt; <strong>Đã tải về hồ sơ</strong> &gt; Bấm <strong>Cài đặt</strong>.</li>
+            <li>Icon <strong>MiềnTube</strong> xuất hiện ngay trên màn hình chính!</li>
+          </ol>
+        </div>
+
+        <div class="guide-item">
+          <h4>💻 Cài Đặt Trên MacBook</h4>
+          <ol>
+            <li>Tải file <strong>MienTube_MacBook.dmg</strong>.</li>
+            <li>Nhấp đúp mở file <code>.dmg</code> &gt; Kéo icon <strong>MiềnTube</strong> vào thư mục <strong>Applications</strong>.</li>
+            <li>Nếu máy báo xác minh, vào <em>Cài đặt hệ thống &gt; Quyền riêng tư &amp; Bảo mật &gt; Bấm Mở lại</em>.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p><strong>MiềnTube &amp; Tivi</strong> • Phát triển và phát hành bởi <strong>Nguyễn Chí Miền</strong></p>
+      <p>100% Miễn Phí • Phi Lợi Nhuận • Vì Cộng Đồng Yêu Âm Nhạc &amp; Karaoke Việt Nam</p>
+      <p style="margin-top: 6px;">
+        <a href="https://github.com/chimien581/MienTube" target="_blank">GitHub Repository</a> • 
+        <a href="https://github.com/chimien581/MienTube-Release/releases/tag/v2.5.6" target="_blank">Bản Phát Hành v2.5.6</a>
+      </p>
+    </footer>
+
+  </div>
+</body>
+</html>

@@ -365,6 +365,99 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+    .btn-qr-hero {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--cyan);
+      font-size: 14px;
+      font-weight: 800;
+      border: 1px solid rgba(0, 240, 255, 0.45);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-qr-hero:hover {
+      background: rgba(0, 240, 255, 0.16);
+      transform: translateY(-2px);
+    }
+    .share-actions-row {
+      display: flex;
+      gap: 8px;
+      width: 100%;
+    }
+    .btn-qr-mini {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(0, 240, 255, 0.08);
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      color: var(--cyan);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .btn-qr-mini:hover {
+      background: rgba(0, 240, 255, 0.18);
+    }
+    .qr-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 6, 12, 0.85);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 10000;
+    }
+    .qr-modal-backdrop.open {
+      display: flex;
+    }
+    .qr-modal {
+      background: #121726;
+      border: 1.5px solid rgba(0, 240, 255, 0.45);
+      border-radius: 24px;
+      padding: 24px;
+      max-width: 360px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 30px rgba(0, 240, 255, 0.2);
+    }
+    .qr-modal h3 {
+      font-size: 17px;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .qr-modal p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+    .qr-box {
+      background: #fff;
+      padding: 14px;
+      border-radius: 18px;
+      display: inline-block;
+      margin-bottom: 14px;
+    }
+    .qr-box img {
+      display: block;
+      width: 210px;
+      height: 210px;
+    }
+    .qr-modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+    }
   </style>
 </head>
 <body>
@@ -388,6 +481,9 @@
         <button type="button" class="btn-share-hero" onclick="shareInstallLink('https://chimien581.github.io/MienTube-Release/', 'Tất cả phiên bản (Android, TV, MacBook, iPhone)')">
           <span>🔗 Chia Sẻ Link Cài Đặt Cho Bạn Bè</span>
         </button>
+        <button type="button" class="btn-qr-hero" onclick="openQrModal('https://chimien581.github.io/MienTube-Release/', 'Cổng Cài Đặt Tất Cả Phiên Bản')">
+          <span>📱 Quét Mã QR Cài Đặt</span>
+        </button>
       </div>
     </header>
 
@@ -409,9 +505,14 @@
             <span>Tải Universal.apk</span>
             <span class="file-size">(66.4 MB)</span>
           </a>
-          <button type="button" class="btn-share-mini" onclick="shareInstallLink('https://github.com/chimien581/MienTube-Release/releases/download/v2.5.7/MienTube_Universal.apk', 'Android Universal APK')">
-            <span>🔗 Chia sẻ link bản Android Universal</span>
-          </button>
+          <div class="share-actions-row">
+            <button type="button" class="btn-share-mini" onclick="shareInstallLink('https://github.com/chimien581/MienTube-Release/releases/download/v2.5.7/MienTube_Universal.apk', 'Android Universal APK')">
+              <span>🔗 Chia sẻ link</span>
+            </button>
+            <button type="button" class="btn-qr-mini" onclick="openQrModal('https://github.com/chimien581/MienTube-Release/releases/download/v2.5.7/MienTube_Universal.apk', 'Android Universal APK')">
+              <span>📱 Mã QR</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -430,9 +531,14 @@
             <span>Tải MBOX_SmartTV.apk</span>
             <span class="file-size">(66.4 MB)</span>
           </a>
-          <button type="button" class="btn-share-mini" onclick="shareInstallLink('https://github.com/chimien581/MienTube-Release/releases/download/v2.5.7/MienTube_MBOX_SmartTV.apk', 'MBOX & Smart TV APK')">
-            <span>🔗 Chia sẻ link bản MBOX / Smart TV</span>
-          </button>
+          <div class="share-actions-row">
+            <button type="button" class="btn-share-mini" onclick="shareInstallLink('https://github.com/chimien581/MienTube-Release/releases/download/v2.5.7/MienTube_MBOX_SmartTV.apk', 'MBOX & Smart TV APK')">
+              <span>🔗 Chia sẻ link</span>
+            </button>
+            <button type="button" class="btn-qr-mini" onclick="openQrModal('https://github.com/chimien581/MienTube-Release/releases/download/v2.5.7/MienTube_MBOX_SmartTV.apk', 'MBOX & Smart TV APK')">
+              <span>📱 Mã QR</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -455,9 +561,14 @@
             <span>Bản 32-bit (armeabi-v7a)</span>
             <span class="file-size">(25.2 MB)</span>
           </a>
-          <button type="button" class="btn-share-mini" onclick="shareInstallLink('https://github.com/chimien581/MienTube-Release/releases/download/v2.5.7/MienTube_Android64.apk', 'Android 64-bit APK')">
-            <span>🔗 Chia sẻ link bản 64-bit</span>
-          </button>
+          <div class="share-actions-row">
+            <button type="button" class="btn-share-mini" onclick="shareInstallLink('https://github.com/chimien581/MienTube-Release/releases/download/v2.5.7/MienTube_Android64.apk', 'Android 64-bit APK')">
+              <span>🔗 Chia sẻ link</span>
+            </button>
+            <button type="button" class="btn-qr-mini" onclick="openQrModal('https://github.com/chimien581/MienTube-Release/releases/download/v2.5.7/MienTube_Android64.apk', 'Android 64-bit APK')">
+              <span>📱 Mã QR</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -480,9 +591,14 @@
             <span>Tải File Nén .ZIP</span>
             <span class="file-size">(25.0 MB)</span>
           </a>
-          <button type="button" class="btn-share-mini" onclick="shareInstallLink('https://github.com/chimien581/MienTube-Release/releases/download/v2.5.7/MienTube_MacBook.dmg', 'MacBook macOS (.dmg)')">
-            <span>🔗 Chia sẻ link bản MacBook</span>
-          </button>
+          <div class="share-actions-row">
+            <button type="button" class="btn-share-mini" onclick="shareInstallLink('https://github.com/chimien581/MienTube-Release/releases/download/v2.5.7/MienTube_MacBook.dmg', 'MacBook macOS (.dmg)')">
+              <span>🔗 Chia sẻ link</span>
+            </button>
+            <button type="button" class="btn-qr-mini" onclick="openQrModal('https://github.com/chimien581/MienTube-Release/releases/download/v2.5.7/MienTube_MacBook.dmg', 'MacBook macOS (.dmg)')">
+              <span>📱 Mã QR</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -507,9 +623,14 @@
             <span>Tải File Native .IPA</span>
             <span class="file-size">(11.1 MB)</span>
           </a>
-          <button type="button" class="btn-share-mini" onclick="shareInstallLink('https://chimien581.github.io/MienTube-Release/install-ios.html', 'iPhone & iPad (iOS)')">
-            <span>🔗 Chia sẻ link cài đặt iOS</span>
-          </button>
+          <div class="share-actions-row">
+            <button type="button" class="btn-share-mini" onclick="shareInstallLink('https://chimien581.github.io/MienTube-Release/install-ios.html', 'iPhone & iPad (iOS)')">
+              <span>🔗 Chia sẻ link</span>
+            </button>
+            <button type="button" class="btn-qr-mini" onclick="openQrModal('https://chimien581.github.io/MienTube-Release/install-ios.html', 'iPhone & iPad (iOS)')">
+              <span>📱 Mã QR</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -530,9 +651,14 @@
           <a href="https://github.com/chimien581/MienTube-Release/releases" target="_blank" class="btn btn-outline">
             <span>Xem Tất Cả Phiên Bản GitHub</span>
           </a>
-          <button type="button" class="btn-share-mini" onclick="shareInstallLink('https://chimien581.github.io/MienTube-Release/player.html', 'Web Player Trực Tuyến')">
-            <span>🔗 Chia sẻ link xem Web trực tuyến</span>
-          </button>
+          <div class="share-actions-row">
+            <button type="button" class="btn-share-mini" onclick="shareInstallLink('https://chimien581.github.io/MienTube-Release/player.html', 'Web Player Trực Tuyến')">
+              <span>🔗 Chia sẻ link</span>
+            </button>
+            <button type="button" class="btn-qr-mini" onclick="openQrModal('https://chimien581.github.io/MienTube-Release/player.html', 'Web Player Trực Tuyến')">
+              <span>📱 Mã QR</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -587,7 +713,43 @@
 
   <div id="share-toast" class="toast"></div>
 
+  <div id="qr-modal-backdrop" class="qr-modal-backdrop" onclick="if (event.target === this) closeQrModal()">
+    <div class="qr-modal">
+      <h3 id="qr-modal-title">Mã QR Cài Đặt MiềnTube</h3>
+      <p>Mở Camera điện thoại hoặc Zalo để quét mã và tải trực tiếp</p>
+      <div class="qr-box">
+        <img id="qr-modal-img" src="" alt="QR Code">
+      </div>
+      <div class="qr-modal-actions">
+        <button type="button" class="btn btn-cyan" onclick="shareCurrentQrLink()">🔗 Gửi / Copy Link</button>
+        <button type="button" class="btn btn-outline" onclick="closeQrModal()">Đóng</button>
+      </div>
+    </div>
+  </div>
+
   <script>
+    let _currentQrUrl = '';
+    let _currentQrLabel = '';
+
+    function openQrModal(url, label) {
+      _currentQrUrl = url;
+      _currentQrLabel = label;
+      document.getElementById('qr-modal-title').textContent = '📱 QR: ' + label;
+      document.getElementById('qr-modal-img').src =
+        'https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data=' + encodeURIComponent(url);
+      document.getElementById('qr-modal-backdrop').classList.add('open');
+    }
+
+    function closeQrModal() {
+      document.getElementById('qr-modal-backdrop').classList.remove('open');
+    }
+
+    function shareCurrentQrLink() {
+      if (_currentQrUrl) {
+        shareInstallLink(_currentQrUrl, _currentQrLabel);
+      }
+    }
+
     function showToast(msg) {
       const toast = document.getElementById('share-toast');
       toast.textContent = msg;
